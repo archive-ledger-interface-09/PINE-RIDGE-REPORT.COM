@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pine Ridge Ledger</title>
+  <style>
+    :root {
+      --bg: #f3efe8;
+      --paper: #fffdf9;
+      --ink: #171615;
+      --muted: #655f58;
+      --line: #d9d1c5;
+      --accent: #8a1515;
+      --accent-dark: #611010;
+      --soft: #f6f1ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top-alert {
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-dark));
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-bottom: 2px solid #430909;
+    }
+
+    .masthead {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+
+    .masthead-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 18px 16px;
+    }
+
+    .utility-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .logo {
+      text-align: center;
+      padding: 16px 0 10px;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4.9rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #121110;
+    }
+
+    .logo p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .page {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 18px 46px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 295px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .rail, .sidebar, .main-story {
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .rail, .sidebar {
+      position: sticky;
+      top: 18px;
+    }
+
+    .section {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .brief {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brief:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .brief strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .brief small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .story-head {
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(138,21,21,0.05), transparent 70%);
+    }
+
+    .kicker {
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .headline {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+      line-height: 0.96;
+      color: #181614;
+    }
+
+    .dek {
+      max-width: 900px;
+      font-size: 1.12rem;
+      line-height: 1.8;
+      color: #2b2926;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+    }
+
+    .article {
+      padding: 26px 28px 30px;
+      border-right: 1px solid var(--line);
+    }
+
+    .article p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #22201d;
+    }
+
+    .article p::first-letter {
+      font-size: 1.3em;
+      font-weight: bold;
+    }
+
+    blockquote {
+      margin: 24px 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      color: #302b28;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .fact-panel {
+      padding: 24px 20px;
+      background: #fcfaf6;
+    }
+
+    .fact-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .fact-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+    }
+
+    .fact-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #36312d;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 22px 28px 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bottom-card h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .bottom-card p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: #2f2c29;
+    }
+
+    .footer-note {
+      padding: 18px 28px 26px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: #7a736a;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hidden-whisper {
+      margin-top: 14px;
+      color: rgba(0,0,0,0.08);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .classified {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: min(470px, calc(100vw - 40px));
+      background: rgba(12, 12, 13, 0.98);
+      color: #f3ece4;
+      border: 1px solid #641818;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.34);
+      padding: 18px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .classified.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .classified-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #ead1d1;
+    }
+
+    .classified-body {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 12px;
+    }
+
+    .classified-body p {
+      margin: 0 0 10px;
+      line-height: 1.7;
+      color: #d6ccc0;
+    }
+
+    .morse {
+      font-family: "Courier New", monospace;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      color: #f3dddd;
+      background: rgba(138,21,21,0.11);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px;
+      word-break: break-word;
+    }
+
+    .close-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: transparent;
+      color: #f0e6e6;
+      font: inherit;
+      padding: 6px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+
+    @media (max-width: 1120px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .rail, .sidebar {
+        position: static;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .article {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-alert">Breaking news: possible Trapper copycat investigation unsettles Pine Ridge County, Colorado</div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="utility-row">
+        <div>Pine Ridge County, Colorado</div>
+        <div>Late Edition</div>
+        <div>Regional News / Public Record / Crime Desk</div>
+      </div>
+
+      <div class="logo">
+        <h1>The Pine Ridge Ledger</h1>
+        <p>Serving Pine Ridge County and western Colorado</p>
+      </div>
+
+      <div class="nav-row">
+        <span>Top Stories</span>
+        <span>Crime</span>
+        <span>Public Safety</span>
+        <span>Colorado</span>
+        <span>Archives</span>
+        <span>Opinion</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+      <aside class="rail">
+        <section class="section">
+          <h2 class="section-title">Latest Updates</h2>
+          <div class="brief">
+            <strong>Sheriff's office urges caution</strong>
+            <small>Residents are being asked to avoid condemned structures and report suspicious devices immediately.</small>
+          </div>
+          <div class="brief">
+            <strong>Archive requests surge overnight</strong>
+            <small>County staff say public interest in the original Trapper killings rose sharply after the newest scene was discovered.</small>
+          </div>
+          <div class="brief">
+            <strong>Rail corridor checked again</strong>
+            <small>Investigators continue reviewing abandoned industrial properties on the edge of Pine Ridge.</small>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Public Safety</h2>
+          <div class="brief">
+            <strong>What residents should report</strong>
+            <small>Hanging bells, chalk marks, standing mirrors, cut fencing, or unfamiliar mechanisms in vacant structures should be reported, not touched.</small>
+          </div>
+          <div class="hidden-whisper">local coverage. county memory. something underneath.</div>
+        </section>
+      </aside>
+
+      <section class="main-story">
+        <div class="story-head">
+          <div class="kicker">Breaking News | Pine Ridge Crime Desk</div>
+          <h2 class="headline">Possible Trapper copycat investigated in Pine Ridge</h2>
+          <div class="dek">
+            A series of newly staged scenes across Pine Ridge County, Colorado has revived the name residents stopped saying out loud years ago. The devices are familiar. The pacing is familiar. The theatrical cruelty is familiar. What is not familiar, investigators say, is the precision.
+          </div>
+          <div class="meta">
+            <div>By Mara Vale</div>
+            <div>Staff Writer</div>
+            <div>Updated 3:12 AM MDT</div>
+            <div>Pine Ridge County</div>
+          </div>
+        </div>
+
+        <div class="story-grid">
+          <article class="article">
+            <p>
+              Pine Ridge has seen ugly things before, but ugliness with a memory unsettles people differently. In the span of eleven days, three separate locations were found rigged with handmade devices bearing an unmistakable resemblance to those once attributed to the serial offender known only as Trapper: patient mechanisms, scavenged materials, and a fixation on forcing the victim to participate in their own escape.
+            </p>
+            <p>
+              Officials have refused to confirm a copycat, repeating instead that the incidents remain under active review and that no single person of interest has been publicly identified. Off the record, two sources close to the investigation described the scenes as “performative” and “deliberately referential,” as though whoever built them expected comparison. One source went further, saying the arrangements looked less like murder in progress and more like an argument with the dead.
+            </p>
+            <blockquote>
+              “The old traps were brutal, yes, but practical. These feel curated. Like someone studied the mythology after the fact and decided the county deserved a sequel.”
+            </blockquote>
+            <p>
+              That mythology has never really gone away. Parents still use the nickname as a warning. Contractors still refuse certain properties after sundown. A retired deputy who worked the original case told the Ledger that Trapper’s lasting influence had less to do with body count than with design: every device suggested rehearsal, and every scene implied an audience. Even years later, fear here still comes with staging directions.
+            </p>
+            <p>
+              But there is friction in the details. The knots are cleaner. The timing mechanisms are quieter. One device used machine-cut components instead of salvaged scrap. Another included a mirrored plate positioned at eye level, forcing anyone who approached to see themselves before they saw the trap. That is new. So is the note recovered from the most recent site, a strip of receipt paper threaded through a spring lock, with only four words written in block capitals: WATCH HOW THEY CREDIT HIM.
+            </p>
+            <p>
+              Which raises the possibility that Pine Ridge may not be looking at imitation, but correction. Not somebody worshipping Trapper, but somebody resenting him. Somebody willing to resurrect a nightmare just to change the author line underneath it.
+            </p>
+          </article>
+
+          <aside class="fact-panel">
+            <h2 class="section-title">What Investigators Are Reviewing</h2>
+            <div class="fact-card">
+              <strong>Rail Yard Property</strong>
+              <p>Investigators reviewed a device assembled from steel wire, bells, and a baited latch mechanism. Officials have not released photographs.</p>
+            </div>
+            <div class="fact-card">
+              <strong>Flood Ditch Culvert</strong>
+              <p>A pressure trigger was reportedly recovered from mud after county workers heard repeated chime sounds in the drainage line.</p>
+            </div>
+            <div class="fact-card">
+              <strong>Storage Lot Corridor</strong>
+              <p>Deputies are said to be examining a motion-activated setup involving fishing line, a hand bell, and a cassette recorder.</p>
+            </div>
+            <div class="fact-card">
+              <strong>Witness Account</strong>
+              <p>An unconfirmed report describes a masked figure entering condemned structures with measuring tape, chalk, and florist wire.</p>
+            </div>
+            <div class="fact-card">
+              <strong>From The Newsroom</strong>
+              <p>The Ledger is withholding certain construction specifics at the request of investigators and county officials.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="bottom-card">
+            <h3>The Original Case</h3>
+            <p>
+              In the original Trapper case, the devices appeared built from whatever could be carried, stolen, or stripped from a garage. They were ugly and intimate. Survivors described hearing him nearby, waiting to see whether fear would make them careless.
+            </p>
+          </div>
+          <div class="bottom-card">
+            <h3>Why This Feels Different</h3>
+            <p>
+              These newer scenes are cleaner, colder, and almost archival in their composition. Whoever is responsible appears less interested in improvisation than replication, except replication implies admiration, and this work feels accusatory.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Pine Ridge Ledger archive note: older references to the Trapper killings may appear under neighboring jurisdictions, earlier county records, or regional Colorado reporting.
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="section">
+          <h2 class="section-title">More From Pine Ridge</h2>
+          <div class="brief">
+            <strong>County archive under pressure</strong>
+            <small>Public records staff report a flood of requests tied to earlier Trapper-era evidence and property logs.</small>
+          </div>
+          <div class="brief">
+            <strong>Regional attention grows</strong>
+            <small>Western Colorado outlets are revisiting the original murders as new details circulate.</small>
+          </div>
+          <div class="brief">
+            <strong>Residents trade rumors online</strong>
+            <small>Officials warn speculation is slowing verification and interfering with witness calls.</small>
+          </div>
+          <div class="brief">
+            <strong>Tip line remains open</strong>
+            <small>Investigators continue asking for information related to abandoned properties and unusual mechanical purchases.</small>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Public Advisory</h2>
+          <div class="brief">
+            <strong>Avoid vacant structures</strong>
+            <small>Residents are urged not to enter abandoned buildings, rail-side lots, or condemned homes while the investigation remains active.</small>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="classified" id="classifiedBox" aria-hidden="true">
+    <div class="classified-head">
+      <div>Hidden Insert / Unauthorized</div>
+      <button class="close-btn" id="closeClassified">Close</button>
+    </div>
+    <div class="classified-body">
+      <p>The page stutters. A line is added where there was not one before.</p>
+      <div class="morse" id="morseText">.. / -.. .. -.. -. .----. - / -- .- -.- . / - .... .. ... / --- -. . --..-- / - .... .. ... / - .. -- . .-.-.-</div>
+      <p style="margin-top:12px;">No attribution. No source. Just a correction, or a confession pretending to be one.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const typed = [];
+      const trigger = 'kiyomi';
+      const box = document.getElementById('classifiedBox');
+      const closeBtn = document.getElementById('closeClassified');
+      const morseText = document.getElementById('morseText');
+      const originalMessage = ".. / -.. .. -.. -. .----. - / -- .- -.- . / - .... .. ... / --- -. . --..-- / - .... .. ... / - .. -- . .-.-.-";
+      const replacedMessage = "aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vZG9jdW1lbnQvZC8xUmY3X1ptei1WVkg0R2JneWJhZWdhUU1xc1FZQzhzTW9DRHJSM3M5Mmh6QS9lZGl0P3VzcD1zaGFyaW5n";
+      let swapTimer = null;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key.length === 1) {
+          typed.push(e.key.toLowerCase());
+          if (typed.length > 24) typed.shift();
+
+          if (typed.join('').includes(trigger)) {
+            if (swapTimer) clearTimeout(swapTimer);
+            morseText.textContent = originalMessage;
+            box.classList.add('show');
+            box.setAttribute('aria-hidden', 'false');
+
+            swapTimer = setTimeout(() => {
+              morseText.textContent = replacedMessage;
+            }, 2600);
+          }
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        if (swapTimer) clearTimeout(swapTimer);
+        morseText.textContent = originalMessage;
+        box.classList.remove('show');
+        box.setAttribute('aria-hidden', 'true');
+      });
+    })();
+  </script>
+</body>
+</html>
